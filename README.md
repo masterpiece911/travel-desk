@@ -4,6 +4,14 @@ A small, private, date-aware travel dashboard and installable PWA. It brings tri
 
 **This repository contains application code and fictional demo material only.** It is not a backup of anyone's trip, tickets, messages or calendar. The live application and its itinerary remain separate.
 
+## Screenshots
+
+Fictional bookings only. Mobile layout, countdown, agenda, calendar and map.
+
+| Next up | Agenda | Calendar | Map |
+|---|---|---|---|
+| <img src="mobile-next.jpg" width="210" alt="Next-up countdown and trip card"> | <img src="mobile-agenda.jpg" width="210" alt="Compact itinerary agenda"> | <img src="mobile-calendar.jpg" width="210" alt="Monday-first calendar and selected day"> | <img src="mobile-map.jpg" width="210" alt="Geographic route map"> |
+
 ## Use with your assistant
 
 Start with [RECIPE.md](RECIPE.md): a copy/paste prompt and four deployment choices for any assistant, including artifact/widget-capable tools. [CLAUDE.md](CLAUDE.md) points to the same shared [AGENTS.md](AGENTS.md) instructions; the project is not tied to one agent.

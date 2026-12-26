@@ -3,8 +3,10 @@ const mapGeometry=JSON.parse(await readFile(new URL('./demo-map.json',import.met
 export function demo(now=new Date()){
  const day=offset=>new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+offset)).toISOString().slice(0,10);
  const d1=day(4),d2=day(5),d3=day(6),d4=day(7);
- const time=(date,hhmm)=>date+'T'+hhmm+':00+00:00';
- const trip=(id,type,date,from,to,title,depart,arrive,source,extra={})=>({id,type,date,tripStart:d1,from,to,location:to,title,start:time(date,depart),end:time(date,arrive),depart:depart+' UTC',arrive:arrive+' UTC',source,...extra});
+ const offset=date=>Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',timeZoneName:'shortOffset'}).formatToParts(new Date(date+'T12:00:00Z')).find(p=>p.type==='timeZoneName').value.replace('GMT',''));
+ const time=(date,hhmm)=>date+'T'+hhmm+':00+'+String(offset(date)).padStart(2,'0')+':00';
+ const tz=date=>offset(date)===2?'CEST':'CET';
+ const trip=(id,type,date,from,to,title,depart,arrive,source,extra={})=>({id,type,date,tripStart:d1,from,to,location:to,title,start:time(date,depart),end:time(date,arrive),depart:depart+' '+tz(date),arrive:arrive+' '+tz(date),serviceNumber:title.split(' · ').at(-1),source,...extra});
  const stay=(id,date,endDate,location,title)=>({id,type:'stay',date,tripStart:d1,location,title,start:time(date,'15:00'),end:time(endDate,'11:00'),depart:'Check-in 15:00',arrive:'Check-out 11:00',source:'Example booking'});
  return {checked:now.toISOString(),demo:true,items:[
   trip('demo-flight','flight',d1,'Berlin','Cologne','Demo Airlines · DM 123','10:20','11:35','Example airline',{seat:'12A'}),
