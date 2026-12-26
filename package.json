@@ -6,7 +6,10 @@
     "build": "node build.mjs",
     "dev": "node dev.mjs",
     "test": "node --test test.mjs",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "artifact": "node artifact.mjs"
   },
-  "engines": {"node": ">=20"}
+  "engines": {
+    "node": ">=20"
+  }
 }

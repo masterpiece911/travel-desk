@@ -35,3 +35,10 @@ test('countdown calculates all four units and does not tick cancelled or departe
  const end=Date.now()+7*86400000+17*3600000+5*60000+9000,i={start:new Date(end).toISOString()};
  assert.equal(calc(i,end-1000).digits,'00000001');assert.equal(calc(i,end-86400000).digits,'01000000');assert.equal(calc(i,end),null);assert.equal(calc({...i,live:{state:'cancelled'}},end-1000),null);
 });
+test('standalone artifact contains only fictional data and disables network/push paths',async()=>{
+ execFileSync(process.execPath,['artifact.mjs']);
+ const html=await readFile('dist/demo.html','utf8');
+ assert.ok(html.includes('"artifact":true'));assert.ok(html.includes('"demo":true'));assert.ok(html.includes('if(data.artifact||document.hidden'));assert.ok(html.includes('if(!data.artifact&&"serviceWorker"'));
+ assert.ok(!html.includes('__TRAVEL_DESK_DATA__'));
+ const js=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];await import('node:fs/promises').then(f=>f.writeFile('dist/artifact-check.mjs',js));execFileSync(process.execPath,['--check','dist/artifact-check.mjs']);
+});

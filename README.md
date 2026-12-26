@@ -4,13 +4,18 @@ A small, private, date-aware travel dashboard and installable PWA. It brings tri
 
 **This repository contains application code and fictional demo material only.** It is not a backup of anyone's trip, tickets, messages or calendar. The live application and its itinerary remain separate.
 
+## Use with your assistant
+
+Start with [RECIPE.md](RECIPE.md): a copy/paste prompt and four deployment choices for any assistant, including artifact/widget-capable tools. [CLAUDE.md](CLAUDE.md) points to the same shared [AGENTS.md](AGENTS.md) instructions; the project is not tied to one agent.
+
 ## Run the example
 
 Node 20+; no package installation needed.
 
 ```sh
 npm run dev        # local-only demo at http://127.0.0.1:4173/
-npm run check      # build, then four dependency-free tests
+npm run check      # build and run dependency-free tests
+npm run artifact   # standalone fictional HTML demo, dist/demo.html
 ```
 
 The fictional itinerary is regenerated relative to today's date, so the example never expires. All identifiers and booking details in the demo are made up; the map uses Natural Earth public-domain geographic outlines and example airport/city points.
@@ -32,6 +37,6 @@ The fictional itinerary is regenerated relative to today's date, so the example 
 node build.mjs --data /secure/location/itinerary.json
 ```
 
-Only run this with authorized private data. The output embeds the itinerary to support the offline snapshot and is private; **never publish it to GitHub, Pages, artifact storage or a public origin**. The default demo can be run without private data. Real use requires a private HTTPS origin and an authentication/authorization gateway protecting *all* routes. The worker currently expects a trusted Sites-style gateway, an R2-compatible binding and scheduled service identity; it is not a public multi-tenant application.
+Only run this with authorized private data. The output embeds the itinerary to support the offline snapshot and is private; **never publish it to GitHub, Pages, artifact storage or a public origin**. The default demo can be run without private data. Real use requires a private HTTPS origin and an authentication/authorization gateway protecting *all* routes. The Worker implementation expects a trusted authentication gateway, an object-storage adapter and a scheduled service identity; choose any environment providing those capabilities. It is not a public multi-tenant application.
 
-See [AGENTS.md](AGENTS.md) for the maintenance recipe and [OPERATIONS.md](OPERATIONS.md) for the data and deployment contract.
+See [RECIPE.md](RECIPE.md) for the assistant prompt, [AGENTS.md](AGENTS.md) for shared instructions, and [OPERATIONS.md](OPERATIONS.md) for the data and deployment contract.
