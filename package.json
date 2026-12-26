@@ -1,0 +1,12 @@
+{
+  "name": "travel-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "test": "node --test test.mjs",
+    "check": "npm run build && npm test"
+  },
+  "engines": {"node": ">=20"}
+}

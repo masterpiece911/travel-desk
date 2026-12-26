@@ -1,0 +1,587 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Travel Desk</title><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Travel Desk"><meta name="theme-color" content="#f3f6f5"><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#152b2c;background:#f3f6f5;--muted:#526663;--ink:#152b2c;--green:#087f6d;--line:#dbe4e0;--paper:#fff;--amber:#9d5d04}*{box-sizing:border-box}body{margin:0}main{max-width:990px;margin:auto;padding:24px 20px 64px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.055em;line-height:1;margin:6px 0 0}.eyebrow{font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}.private{font-size:13px;color:var(--muted);background:#e5ece8;padding:7px 11px;border-radius:50px;white-space:nowrap}.now{background:#133c39;color:#fff;border-radius:22px;padding:24px;box-shadow:0 8px 24px #173b3515}.now .eyebrow{color:#b4e2d5}.now h2{font-size:clamp(29px,6.7vw,49px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 8px}.now p{color:#d5eee6;margin:.5em 0}.today-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.today-control h2{margin:0 auto 0 0;font-size:20px}.today-control button{border:1px solid var(--line);background:#fff;padding:8px 12px;color:var(--ink);font:inherit;border-radius:10px;cursor:pointer}.today-control button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 24px}.day{border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit;min-height:49px}.weekday{font-size:12px;color:var(--muted);font-weight:650;text-align:center;padding:5px 0}.blank-day{min-height:1px}.day small{font-size:10px;color:var(--muted)}.day b{font-size:16px}.day-kind{display:block;width:100%;height:13px;line-height:13px;font-size:10px;font-weight:750;letter-spacing:.025em;font-style:normal;border-radius:0;text-align:center;margin-top:auto;background:transparent;color:var(--muted)}.day.travel .day-kind{background:#bde8dc;color:#075a49}.day.stay .day-kind{background:#f0ddb6;color:#754605}.day[aria-pressed=true]{border:2px solid var(--green);padding:6px 0;background:#e4f5ef}.day.today{box-shadow:inset 0 -3px var(--green)}.section-heading{font-size:21px;margin:28px 0 12px;letter-spacing:-.02em}.focus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.card.active{border:2px solid var(--green);padding:16px;box-shadow:0 3px 14px #0d6d5a15}.card.past{opacity:.68}.card h3{font-size:19px;letter-spacing:-.02em;margin:5px 0 10px;overflow-wrap:anywhere}.card p{font-size:14px;line-height:1.5;margin:8px 0;color:var(--muted)}.tag{font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.05em}.route{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:8px;margin:14px 0}.route div:last-child{text-align:right}.route strong{display:block;font-size:19px;letter-spacing:-.04em;overflow-wrap:anywhere}.route time{font-size:14px;color:var(--muted)}.route .dash{height:1px;background:var(--line);position:relative}.route .dash:after{position:absolute;content:"";height:5px;width:5px;border-radius:50%;background:var(--green);right:0;top:-2px}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.links a{border-radius:8px;border:1px solid #b6d6ca;padding:9px 11px;background:#eaf6f1;color:#065c4d;font-size:14px;font-weight:650;text-decoration:none}.links a:active{background:#cce8dd}.source a{color:#087f6d;text-decoration:underline;text-underline-offset:3px;font-weight:650}.source{font-size:12px!important;color:#667a72!important}.timeline{display:grid;gap:11px}.row{display:grid;grid-template-columns:75px 1fr;gap:12px;align-items:start}.row .date{position:relative;text-align:right;padding:12px 8px 0 0;color:var(--muted);font-size:13px;line-height:1.2}.row .date b{display:block;font-size:20px;color:var(--ink)}.row .date::after{position:absolute;right:-8px;top:17px;width:8px;height:8px;content:"";background:#a9bcb3;border:2px solid #f3f6f5;border-radius:50%}.row:has(.active) .date::after{background:var(--green)}.route-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;color:#c5e9df;font-size:13px}.route-strip span{border:1px solid #53827b;padding:6px 8px;border-radius:8px}.route-strip span.on{background:#c4f2de;color:#103d31;border-color:#c4f2de;font-weight:700}.footer{font-size:13px;line-height:1.6;color:var(--muted);margin-top:25px;border-top:1px solid var(--line);padding-top:15px}.warn{color:var(--amber)!important}.empty{grid-column:1/-1;background:#e6eee9;border-radius:12px;padding:15px;color:var(--muted)}@media(max-width:650px){main{padding:20px 14px 40px}.days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.day{min-height:44px}.focus{grid-template-columns:1fr}.row{grid-template-columns:52px 1fr;gap:10px}.row .date{font-size:11px}.row .date b{font-size:17px}.card{padding:14px}.card.active{padding:13px}.now{padding:20px}.route strong{font-size:17px}.route time{font-size:12px}}
+.map-panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:12px;margin-bottom:24px}.map-bar{display:flex;gap:7px;flex-wrap:wrap;margin:1px 0 11px}.map-bar button{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:650;color:var(--muted);border-radius:8px;padding:8px 10px;cursor:pointer}.map-bar button[aria-pressed=true]{background:#e0f0e9;color:#0b6655;border-color:#b1d4c6}.map-inner{background:#dceaf0;border-radius:12px;overflow:hidden}.map-inner svg{display:block;width:100%;height:auto}.map-inner text{paint-order:stroke;stroke:#f5f7f3;stroke-width:5;stroke-linejoin:round;font-size:18px;font-weight:650;fill:#203d3a}.map-note{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px;margin:8px 1px 0}.map-note a{color:inherit}.map-legend{display:flex;gap:12px;flex-wrap:wrap}.map-legend i{display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:4px;background:#0b7d68}.map-legend i.future{background:#718281}.map-legend i.done{background:#9dc6b8}@media(max-width:480px){.map-inner text{font-size:23px}.map-note{align-items:flex-start}.map-legend{gap:6px}}
+.mobile-only{display:none}
+@media(max-width:650px){
+  main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(82px + env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  header{margin-bottom:16px;gap:8px}header h1{font-size:29px}header .private{display:none}header .eyebrow{font-size:11px}
+  body[data-tab]:not([data-tab="today"]) [data-panel="today"],body[data-tab]:not([data-tab="calendar"]) [data-panel="calendar"],body[data-tab]:not([data-tab="map"]) [data-panel="map"],body[data-tab]:not([data-tab="agenda"]) [data-panel="agenda"]{display:none}
+  .mobile-only{display:block}.mobile-tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(10px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:4px;background:#fff;border-top:1px solid var(--line);z-index:20}
+  .mobile-tabs button{font:inherit;font-size:13px;touch-action:manipulation;border:0;padding:7px 2px 5px;min-height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;color:var(--muted)}
+  .mobile-tabs button svg{width:22px;height:22px}.mobile-tabs button[aria-pressed=true]{background:#e0f0e9;color:#075d4d;font-weight:700}
+  .now{padding:18px}.now h2{font-size:clamp(27px,7vw,35px)}.now .eyebrow{font-size:11px}.now p{font-size:14px}.route-strip{gap:4px;margin-top:12px;font-size:11px}.route-strip span{padding:4px 6px}
+  .section-heading{margin:18px 0 10px;font-size:21px}.focus{margin-top:8px;gap:8px}
+  body:not([data-tab="today"]) .footer{display:none}.footer{margin-top:16px;padding-top:10px;font-size:12px}
+  .today-control{margin:0 0 10px}.today-control h2{font-size:19px}.today-control #picker{max-width:100%}.days{margin-bottom:18px}.calendar-detail h3{font-size:18px;margin:15px 0 9px}.calendar-detail .card h3{margin:5px 0 10px;font-size:19px}
+  .map-panel{padding:9px;margin-bottom:12px}.map-bar{gap:5px;margin-bottom:8px}.map-bar button{min-height:40px}.map-note{font-size:12px}
+  [data-panel="agenda"]>.section-heading,[data-panel="map"]>.section-heading{margin-top:0}
+  #timeline{display:none}.compact-agenda{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:white}
+  .agenda-date{font-size:13px;font-weight:750;letter-spacing:.025em;color:#44645b;background:#e6eee9;padding:7px 12px;margin:0}
+  .agenda-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 9px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:start;font-size:14px}
+  .agenda-entry:last-child{border-bottom:0}.agenda-entry.now-entry{border-left:3px solid var(--green);padding-left:9px;background:#f2faf6}
+  .agenda-title{font-weight:700;font-size:15px;letter-spacing:-.025em;line-height:1.24;overflow-wrap:anywhere}.agenda-time{font-variant-numeric:tabular-nums;text-align:right;font-size:12px;line-height:1.3;color:var(--ink);white-space:nowrap;max-width:130px}
+  .agenda-meta,.agenda-source{font-size:13px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}.agenda-meta{grid-column:1/-1}.agenda-source{grid-column:1/-1;color:#087f6d}.agenda-source a{color:#087f6d;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+  .agenda-status{font-weight:750;color:var(--green)}
+  .compact-agenda:has(.empty){border:0;background:transparent}.compact-agenda .empty{padding:12px}
+  @media(max-width:360px){.agenda-entry{padding:8px;gap:3px 6px}.agenda-time{font-size:11px}.agenda-title{font-size:14px}.agenda-meta,.agenda-source{font-size:12px}}
+}
+.day{padding:4px 0 0;gap:2px;overflow:hidden}.day[aria-pressed=true]{padding:3px 0 0}.day.today{box-shadow:inset 0 -2px var(--green)}@media(max-width:360px){.day-kind{font-size:9px}}.no-travel{max-width:480px;margin:clamp(40px,12vh,100px) auto 0;text-align:center;padding:8px 12px}.no-travel svg{width:clamp(200px,75%,280px);height:auto}.no-travel h2{font-size:clamp(26px,6vw,36px);letter-spacing:-.04em;margin:20px 0 6px}.no-travel p{color:var(--muted);font-size:16px;line-height:1.5;margin:0}.no-travel[hidden]{display:none!important}body.no-trips [data-panel],body.no-trips .mobile-tabs,body.no-trips .footer{display:none!important}.route-strip{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#78a89d transparent;padding:2px 0 7px;white-space:nowrap}.route-strip:focus-visible{outline:2px solid #c4f2de;outline-offset:4px;border-radius:8px}.route-strip .route-stop{display:inline-flex;align-items:center;flex:0 0 auto;gap:6px;border:1px solid #53827b;border-radius:8px;white-space:nowrap;padding:7px 10px}.route-strip .route-stop.on{background:#c4f2de;color:#103d31;border-color:#c4f2de;font-weight:700}.route-strip .route-stop.hotel,.route-strip .route-stop.rental{max-width:min(78%,250px)}.route-strip .stop-name{overflow:hidden;text-overflow:ellipsis;border:0;padding:0;border-radius:0;min-width:0}.route-strip .route-connector{display:flex;align-items:center;flex:none;border:0;padding:0;color:#c5e9df;gap:3px}.route-strip svg{width:21px;height:21px;flex:none;display:block}.route-strip .route-connector.unknown{opacity:.7}.route-strip .route-connector::before,.route-strip .route-connector::after{content:"";width:7px;height:1px;background:#53827b;flex:none}.now{--hero-inset:24px;min-width:0;overflow:hidden;padding:var(--hero-inset)}.now .route-strip{width:auto;max-width:none;margin-inline:calc(-1 * var(--hero-inset));padding-inline:var(--hero-inset);scroll-padding-inline:var(--hero-inset)}.now .route-strip:focus-visible{outline-offset:-2px}@media(max-width:650px){.now{--hero-inset:18px}}@media(max-width:650px){.route-strip{font-size:13px;gap:5px}.route-strip .route-stop{padding:6px 8px}.route-strip svg{width:20px;height:20px}.route-strip .route-connector::before,.route-strip .route-connector::after{width:3px}} 
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;--time-surface:#eef2f1}
+#date-range,.now .eyebrow,.date-mono,.day small,.day b,.today-control input,.calendar-detail>h3{font-family:var(--mono)}
+.booking-card,.booking-card.active{padding:0;overflow:hidden;min-width:0;border-radius:16px;display:flex;flex-direction:column;align-self:start}
+.booking-body{padding:16px 17px 13px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.booking-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center}
+.booking-chip{font-weight:700;text-transform:uppercase;letter-spacing:.025em;font-size:11px;line-height:1.25;padding:4px 9px;border-radius:999px;color:#286858;background:#e1eee9;white-space:nowrap}
+.booking-chip.date-chip{font-family:var(--mono);background:#eef2f1;color:#526663;font-weight:650}
+.booking-chip.status-chip{color:#075e4d;background:#c5eddd}
+.booking-card .booking-body h3,.calendar-detail .booking-card .booking-body h3{font-size:clamp(18px,4.5vw,22px);line-height:1.2;margin:0;color:#133c39;letter-spacing:-.035em;overflow-wrap:anywhere}
+.booking-card p.booking-detail{margin:0;font-size:13px;color:var(--muted);line-height:1.35}
+.booking-card p.source{margin:0;font-size:12px!important;line-height:1.3}
+.booking-times{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--time-surface);padding:11px 15px;color:#204744;margin-top:auto;border-top:1px solid #e4ebe8;min-height:42px}
+.booking-time{min-width:0;flex:1}
+.booking-time.right{text-align:right}
+.booking-time time{font:500 clamp(13px,3.8vw,17px)/1.25 var(--mono);white-space:nowrap;display:block}
+.booking-time-label{font-size:10px;color:#55716a;line-height:1.2;margin-bottom:4px;white-space:normal}
+.booking-arrow{color:#84a298;font-size:16px}
+.booking-time-unknown{width:100%;text-align:center;font-size:13px;color:var(--muted)}
+.booking-card.compact .booking-body{padding:10px 12px 9px;gap:4px}
+.booking-card.compact .booking-body h3{font-size:17px}
+.booking-card.compact .booking-times{padding:7px 12px;min-height:34px}
+.booking-card.compact .booking-time time{font-size:13px}
+.booking-card.compact .booking-chip{font-size:10px;padding:3px 8px}
+.booking-card.compact p.booking-detail{font-size:12px}
+.timeline{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media(max-width:650px){.compact-agenda{display:grid;gap:7px;border:0;background:transparent;border-radius:0;overflow:visible}.booking-card.compact .booking-body{padding:9px 12px 8px}.booking-card.compact .booking-times{padding:7px 12px}.booking-card:not(.compact) .booking-body{padding:14px 12px 11px}.booking-card:not(.compact) .booking-times{padding:10px 12px}}
+@media(max-width:340px){.booking-time time,.booking-card.compact .booking-time time{font-size:12px}.booking-chip{font-size:10px;padding:3px 7px}.booking-times{gap:4px}}
+
+.booking-facts{display:flex;align-items:center;justify-content:center;gap:5px 11px;flex-wrap:wrap;font-size:13px;line-height:1.3;color:#284f48}
+.booking-fact{white-space:nowrap;display:inline-flex;align-items:baseline;gap:5px}
+.booking-fact b,.booking-fact.service-number{font-family:var(--mono);font-weight:750;color:#133c39;font-size:15px}
+.booking-fact.service-number{color:#0a6958;font-size:17px}
+.booking-card.compact .booking-fact.service-number{font-size:15px}
+.booking-card.compact .booking-fact b{font-size:13px}
+.booking-card.compact .booking-fact{font-size:12px}
+.booking-duration{font:500 11px/1.2 var(--mono);color:#5a716b;white-space:nowrap;text-align:center}
+@media(max-width:340px){.booking-duration{font-size:10px}}
+
+
+.booking-card{--booking-pad:32px;--booking-rail:22px}
+.booking-card.booking-link{position:relative;display:flex;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.booking-link .booking-content{display:flex;flex-direction:column;min-width:0;width:100%}
+.booking-card:is(.compact,:not(.compact)) :is(.booking-body,.booking-times){padding-inline:var(--booking-pad)}
+.booking-link-rail{position:absolute;inset:0 0 0 auto;width:var(--booking-rail);display:grid;place-items:center;background:var(--green);color:#fff;min-width:0}
+.booking-link-rail svg{width:14px;height:14px}
+.booking-link:is(:hover,:focus-visible) .booking-link-rail{filter:brightness(.94)}
+.booking-link:active .booking-link-rail{filter:brightness(.85)}
+.booking-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:360px){.booking-card{--booking-pad:25px;--booking-rail:18px}}
+
+.booking-live{display:grid;gap:4px;justify-items:center;text-align:center}
+.booking-live-chips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.booking-live .booking-chip{background:#d7eee4;color:#0b6855}
+.booking-live .booking-chip.attention{background:#f4ead7;color:#805e2b}
+.booking-live .booking-chip.cancelled{background:#f7dedb;color:#9e312d}
+.booking-live .booking-live-times{display:grid;gap:2px;font:500 12px/1.35 var(--mono);color:#294f47}
+.booking-live .booking-checked{font:400 11px/1.25 var(--mono);color:var(--muted)}
+.booking-chip.countdown-chip{font-family:var(--mono)}
+.booking-chip.inferred-chip{background:#f4ead7;color:#805e2b}.booking-card:not(:has(.booking-times)) .booking-body{padding-bottom:15px}</style><style>.header-controls{display:flex;align-items:center;gap:8px}.tool-button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);cursor:pointer}.tool-button svg{width:21px;height:21px}.tool-button[aria-pressed=true]{background:#d7f2e7;color:#133c39;border-color:#8fc4b2}.notify-control{position:relative}.notify-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 48px));background:white;border:1px solid var(--line);border-radius:14px;padding:14px;z-index:20;box-shadow:0 10px 25px #133c3925}.notify-panel[hidden],.notify-panel button[hidden]{display:none!important}.notify-panel strong{font-size:16px}.notify-panel p{font-size:14px;margin:8px 0 12px;line-height:1.35}.notify-actions{display:flex;flex-wrap:wrap;gap:8px}.notify-actions button{font:600 14px system-ui;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#f3f6f5;color:#133c39;cursor:pointer}.notify-actions button:disabled{opacity:.5}.header-controls .private{white-space:nowrap}@media(max-width:600px){.header-controls .private{display:none}.header-controls{gap:6px}}</style><style>.share-dialog{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:18px;padding:14px;background:white;color:var(--ink);overflow:auto}.share-dialog::backdrop{background:#132b2c75}.share-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.share-header strong{font-size:18px}.share-close{font:25px system-ui;background:white;color:var(--ink);border:0;width:36px;height:36px;cursor:pointer}.share-scope{display:flex;border:1px solid var(--line);padding:3px;border-radius:11px;background:#f3f6f5;margin:0 0 12px;gap:4px}.share-scope button{flex:1;min-height:42px;font:600 14px system-ui;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}.share-scope button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #133c3920}.share-dialog img{width:100%;display:block;max-height:calc(100dvh - 220px);object-fit:contain;background:#f3f6f5;border-radius:10px}.share-footer{padding-top:12px;display:flex}.share-footer button,.share-footer a{flex:1;background:var(--green);color:white;border:0;border-radius:10px;padding:12px;font:600 16px system-ui;text-align:center;text-decoration:none;cursor:pointer}.share-footer [hidden]{display:none!important}</style><style>.share-range{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:7px 8px;margin:0 0 12px}.share-range[hidden]{display:none}.share-range label{font-size:13px;font-weight:600;color:var(--muted)}.share-range select{min-width:0;width:100%;height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:white;font:14px system-ui;color:var(--ink);text-overflow:ellipsis}.share-scope button{padding:4px;white-space:nowrap;font-size:13px}.share-scope button:disabled{opacity:.45}.share-dialog:has(.share-range:not([hidden])) img{max-height:calc(100dvh - 310px)}</style><style>.share-detail{margin-bottom:10px}.share-detail button{min-height:35px}.share-image-scroll{max-height:max(130px,calc(100dvh - 310px));overflow-y:auto;border-radius:10px;background:#f3f6f5;overscroll-behavior:contain}.share-dialog:has(.share-range:not([hidden])) .share-image-scroll{max-height:max(130px,calc(100dvh - 400px))}.share-dialog .share-image-scroll img,.share-dialog:has(.share-range:not([hidden])) .share-image-scroll img{width:100%;height:auto;max-height:none;border-radius:0;object-fit:initial}</style><style>
+.departure-board[hidden],.departure-board-route[hidden]{display:none}
+.departure-board{margin-top:10px;padding:14px 12px 15px;border-radius:15px;--flap-top:#fafbfa;--flap-bottom:#edf0ef;--flap-ink:#263431;--flap-seam:#a1adaa;background:#e1e6e4;color:var(--flap-ink);text-align:center;border:1px solid #cbd3d0;box-shadow:inset 0 1px 0 #ffffffa0}
+.departure-board-label,.departure-unit-label{font:700 12px/1.25 var(--mono);letter-spacing:.09em;color:#52635e}
+.departure-board-label{margin-top:12px;letter-spacing:.14em}
+.departure-flaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1fr);align-items:end;gap:4px;max-width:365px;margin:0 auto;font:700 clamp(25px,9.4vw,43px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.departure-unit{display:grid;gap:7px;justify-items:center;min-width:0}
+.departure-pair{display:flex;justify-content:center;gap:2px;width:100%}
+.departure-flap{position:relative;display:grid;place-items:center;isolation:isolate;width:.79em;max-width:calc((100% - 2px)/2);height:1.24em;border-radius:.085em;background:linear-gradient(to bottom,var(--flap-top) 0%,var(--flap-top) 49.5%,var(--flap-bottom) 50%,var(--flap-bottom) 100%);box-shadow:0 .06em .08em #1b302c30,inset 0 0 0 1px #b4bfba80;perspective:180px;color:var(--flap-ink);overflow:hidden}
+.departure-colon{display:grid;place-items:center;height:1.24em;color:#586964;font-weight:600;width:.29em}
+.departure-flap:after{content:"";pointer-events:none;position:absolute;z-index:4;left:0;right:0;top:50%;height:1px;background:var(--flap-seam);box-shadow:0 1px #ffffff90}
+.departure-flap .flap-turn{position:absolute;inset:0 0 50%;overflow:hidden;transform-origin:bottom;z-index:3;background:var(--flap-top);backface-visibility:hidden;animation:departure-flip .30s cubic-bezier(.3,.65,.4,1) both}
+.departure-flap .flap-turn span{display:grid;place-items:center;height:200%}
+@keyframes departure-flip{0%{transform:rotateX(0)}100%{transform:rotateX(-100deg)}}
+.departure-board-route{margin:10px 0 0;color:#52635e;font-size:13px;line-height:1.4}
+@media(max-width:360px){.departure-board{padding-inline:9px}.departure-flaps{font-size:clamp(24px,9vw,32px);gap:3px}.departure-unit-label{font-size:10px;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){.departure-flap .flap-turn{display:none;animation:none}}
+</style></head><body data-tab="today"><main><header><div><div class="eyebrow" id="date-range"></div><h1>Travel desk</h1></div><div class="header-controls"><span class="private">Private itinerary</span><button class="tool-button" id="share-day" aria-label="Share selected day" title="Share selected day"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button><div class="notify-control" id="notify-control"><button class="tool-button" id="notify-toggle" aria-label="Travel alerts" title="Travel alerts" aria-expanded="false" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="notify-panel" id="notify-panel" hidden><strong>Travel alerts</strong><p id="notify-status" role="status">Loading…</p><div class="notify-actions"><button id="notify-enable" disabled>Enable</button><button id="notify-test" hidden>Test</button><button id="notify-disable" hidden>Disable</button></div></div></div></div></header><section id="no-travel" class="no-travel" aria-live="polite" hidden><svg viewBox="0 0 280 165" role="img" aria-label="A travel suitcase resting in a peaceful landscape"><rect x="1" y="1" width="278" height="163" rx="22" fill="#e5efea"/><circle cx="207" cy="41" r="20" fill="#f2d89d"/><path d="M0 113Q50 71 96 107T183 93T280 100V165H0Z" fill="#bcdbd0"/><path d="M0 135Q67 101 138 135T280 116V165H0Z" fill="#a6cabd"/><path d="M34 139H246" stroke="#86b6a4" stroke-width="2" stroke-linecap="round"/><rect x="100" y="62" width="80" height="74" rx="12" fill="#133c39"/><rect x="122" y="50" width="36" height="18" rx="6" fill="none" stroke="#133c39" stroke-width="5"/><path d="M114 78v43M166 78v43" stroke="#699b8b" stroke-width="3" stroke-linecap="round"/><path d="m134 88 12 12-12 12-12-12z" fill="#d5eee6"/><circle cx="116" cy="140" r="4" fill="#133c39"/><circle cx="164" cy="140" r="4" fill="#133c39"/></svg><h2>No trips planned</h2><p>Nothing on the travel calendar for the next month.</p></section><section data-panel="today" class="now" id="now" aria-live="polite"></section><section data-panel="calendar" id="calendar-panel"><div class="today-control"><h2>Journey calendar</h2><button id="live" aria-pressed="true">Today</button><input aria-label="Preview date" type="date" id="picker" style="font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px;background:white;color:var(--ink)"></div><div class="days" id="days"></div><section class="calendar-detail mobile-only" id="calendar-detail" aria-live="polite"></section></section><div data-panel="today"><h2 class="section-heading" id="action-heading">At hand</h2><div id="departure-board" class="departure-board" hidden><div id="departure-flaps" class="departure-flaps" role="timer" aria-live="off" aria-label=""><div class="departure-unit" aria-hidden="true"><span class="departure-unit-label">DAYS</span><div class="departure-pair"><span class="departure-flap">0</span><span class="departure-flap">0</span></div></div><span class="departure-colon" aria-hidden="true">:</span><div class="departure-unit" aria-hidden="true"><span class="departure-unit-label">HOURS</span><div class="departure-pair"><span class="departure-flap">0</span><span class="departure-flap">0</span></div></div><span class="departure-colon" aria-hidden="true">:</span><div class="departure-unit" aria-hidden="true"><span class="departure-unit-label">MINS</span><div class="departure-pair"><span class="departure-flap">0</span><span class="departure-flap">0</span></div></div><span class="departure-colon" aria-hidden="true">:</span><div class="departure-unit" aria-hidden="true"><span class="departure-unit-label">SECS</span><div class="departure-pair"><span class="departure-flap">0</span><span class="departure-flap">0</span></div></div></div><div class="departure-board-label">TILL NEXT EVENT</div><div id="departure-board-route" class="departure-board-route" hidden></div></div><section id="focus" class="focus"></section></div><div data-panel="map"><h2 class="section-heading">Route map</h2><section class="map-panel"><div class="map-bar" id="map-bar" aria-label="Map view"></div><div id="travel-map" class="map-inner"></div><div class="map-note"><div class="map-legend"><span><i></i>Selected</span><span><i class="future"></i>Upcoming</span></div><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></div></section></div><div data-panel="agenda"><h2 class="section-heading">Upcoming itinerary</h2><section id="timeline" class="timeline"></section><section id="compact-agenda" class="mobile-only compact-agenda"></section></div><footer class="footer" id="foot"></footer></main><dialog id="share-preview" aria-label="Share itinerary" class="share-dialog"><div class="share-header"><strong>Share itinerary</strong><button type="button" class="share-close" id="share-close" aria-label="Close share preview">×</button></div><div class="share-scope" role="group" aria-label="Share scope"><button id="share-day-scope" aria-pressed="true" type="button">Selected day</button><button id="share-remaining-scope" aria-pressed="false" type="button">All upcoming</button><button id="share-range-scope" aria-pressed="false" type="button">Range</button></div><div id="share-range-controls" class="share-range" hidden><label for="share-range-start">From</label><select id="share-range-start" aria-label="Start event"></select><label for="share-range-end">Through</label><select id="share-range-end" aria-label="End event"></select></div><div class="share-scope share-detail" role="group" aria-label="Share detail level"><button type="button" id="share-overview" aria-pressed="false">Overview</button><button type="button" id="share-full" aria-pressed="true">Full itinerary</button></div><div class="share-image-scroll" id="share-image-scroll"><img id="share-image" alt="Itinerary share image"></div><div class="share-footer"><button type="button" id="share-send" hidden>Share image</button><a id="share-download" hidden>Save image</a></div></dialog><nav class="mobile-tabs mobile-only" id="mobile-tabs" aria-label="Travel Desk views"><button type="button" data-tab="today" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 10h14"/><path d="M10 15h4"/></svg><span>Next up</span></button><button type="button" data-tab="agenda" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h12M8 12h12M8 19h12"/><path d="M4 5h.01M4 12h.01M4 19h.01" stroke-width="3"/></svg><span>Agenda</span></button><button type="button" data-tab="calendar" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01" stroke-linecap="round"/></svg><span>Calendar</span></button><button type="button" data-tab="map" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span>Map</span></button></nav><script type="module">
+const data=__TRAVEL_DESK_DATA__;
+if(data.demo)document.querySelector('.private').textContent='Fictional demo';
+let liveById=data.liveStatus||{};
+const items=data.items, $=id=>document.getElementById(id), zone=Intl.DateTimeFormat().resolvedOptions().timeZone, dateIn=(t,z)=>new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).format(t), fmt=(d,opts)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...opts}).format(new Date(d+'T12:00:00Z')), range=(first,last)=>{const start=Date.parse(first+'T12:00:00Z'),end=Date.parse(last+'T12:00:00Z');return Array.from({length:Math.max(0,Math.round((end-start)/86400000)+1)},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10))}, monthAhead=day=>{const [y,m,d]=day.split('-').map(Number),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last))).toISOString().slice(0,10)}, endDay=i=>i.end?.slice(0,10)||i.date, previewTime=d=>{const offset=items.find(i=>i.date===d&&i.start)?.start?.match(/([+-]\d\d:\d\d|Z)$/)?.[0]||'';return new Date(d+'T12:00:00'+offset)};let preview=null,mapView="overview",mapState=null;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const remaining=(i,now,day)=>i.end?new Date(operationalEnd(i))>now:i.date>=day;
+function observed(i){const d=liveById[i.id];return d&&d.date===i.date&&d.scheduledStart===i.start?d:null}
+function freshObservation(i){const d=observed(i);return d&&Date.now()-Date.parse(d.checkedAt)<90*60000?d:null}
+function operationalStart(i){const d=freshObservation(i);return d?.actualDeparture||d?.estimatedDeparture||i.start}
+function operationalEnd(i){const d=freshObservation(i);return d?.actualArrival||d?.estimatedArrival||i.end}
+const travel=i=>['rail','flight','transfer','car','ferry','bus'].includes(i.type);
+const at=(i,t)=>freshObservation(i)?.state!=='cancelled'&&i.start&&i.end&&+new Date(operationalStart(i))<=+t&&+t<+new Date(operationalEnd(i));
+const covers=(i,d)=>i.date<=d&&endDay(i)>=d;
+function compactAgenda(upcoming,active,stay,realDay){
+ if(!upcoming.length)return '<div class="empty">No upcoming journeys or stays.</div>';
+ return upcoming.map(i=>card(i,i===active||i===stay?'active':'',i===active?'In progress':i===stay?'Current stay':'','compact')).join('');
+}
+// Shared 24-unit icon system. Match optical weight with one outline,
+// a small number of interior strokes and a common live area.
+const vehicleGlyphs={
+ rail:{outline:'M3.5 7Q3.5 5.5 5.5 5.5H13Q16 5.5 18 8L21 12Q22.5 15 19.5 16H3.5Z',detail:'M6 8.5H13L16.5 12H6Z M10 8.5V12 M7 16v2m10-2v2 M3 20H21'},
+ flight:{outline:'M21.5 12Q21.5 13.5 19 13.5H14L8.5 20H5.5L9.5 13.5H6L3 16.5H2V7.5H3L6 10.5H9.5L5.5 4H8.5L14 10.5H19Q21.5 10.5 21.5 12Z',detail:''},
+ car:{outline:'M3 13.5L5.5 11L8.5 6.5H14L18 11L21 12.5V16.5H3Z',detail:'M8.5 11H15.5 M7 16.5a2 2 0 1 0 4 0m5 0a2 2 0 1 0 4 0'},
+ bus:{outline:'M3.5 6Q3.5 5 5 5H17.5Q20.5 5 21 8.5V17H3.5Z',detail:'M6 8.5H18V12H6Z M12 8.5V12 M6.5 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0'},
+ ferry:{outline:'M2.5 13H21.5L17.5 18.5H6Z',detail:'M6 13V8H16V13 M9 8V5H13 M3 21q2.25-1.5 4.5 0t4.5 0t4.5 0t4.5 0'},
+ stay:{outline:'M3 16H21V11Q21 9 19 9H12V16 M3 16V9H8Q12 9 12 13',detail:'M3 5V19m18-3v3'},
+ transfer:{outline:'',detail:'M4 12h2m3 0h2m3 0h2m3 0h1'}
+};
+const routeIcons=Object.fromEntries(Object.entries(vehicleGlyphs).map(([mode,g])=>[mode,(g.outline?'<path d="'+g.outline+'"/>':'')+(g.detail?'<path d="'+g.detail+'"/>':'')]));
+const routeIcon=(type,accessible)=>{const t=routeIcons[type]?type:type==='rental'?'car':'transfer',name={rail:'Train',flight:'Flight',car:'Car',bus:'Bus',ferry:'Ferry',stay:'Hotel',transfer:'Transfer'}[t];return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '+(accessible?'role="img" aria-label="'+name+'"':'aria-hidden="true"')+'>'+routeIcons[t]+'</svg>'};
+function routeStrip(upcoming,active,stay,city){
+  const sequence=[];let place=null;
+  const connector=type=>sequence.push({kind:'connector',type:routeIcons[type]?type:'transfer'});
+  const stop=(name,key,kind='city',on=false)=>sequence.push({kind,key,name,on});
+  const ensureCity=name=>{if(!name||place===name)return;if(place)connector('transfer');stop(name,'city-'+sequence.length);place=name};
+  for(const i of upcoming){
+    if(travel(i)){
+      const leg=mapLegs.find(l=>l[0]===i.id),from=leg?.[1]||i.from,to=leg?.[2]||i.location||i.to;
+      ensureCity(from);
+      if(to){connector(i.type);stop(to,i.id+'-arrival','city',i===active);place=to}
+    }else if(i.type==='stay'||i.type==='rental'){
+      ensureCity(i.location||i.from);
+      const name=i.shortTitle||i.title;
+      stop(name,i.id,i.type==='stay'?'hotel':'rental',!active&&i===stay);
+    }
+  }
+  if(!sequence.length)stop(city,'current-city','city',true);
+  if(!sequence.some(x=>x.on)){const match=sequence.find(x=>x.kind==='city'&&x.name===city);if(match)match.on=true}
+  const key=sequence.map(x=>x.kind==='connector'?x.type:x.key+(x.on?'!':'')).join('|');
+  const markup=sequence.map(x=>x.kind==='connector'?'<span class="route-connector '+(x.type==='transfer'?'unknown':'')+'">'+routeIcon(x.type,true)+'</span>':'<span class="route-stop '+x.kind+(x.on?' on':'')+'" '+(x.on?'aria-current="location" ':'')+'title="'+esc(x.name)+'">'+(x.kind==='hotel'?routeIcon('stay',false):x.kind==='rental'?routeIcon('car',false):'')+'<span class="stop-name">'+esc(x.name)+'</span></span>').join('');
+  return {key,markup};
+}
+const label={rail:'Train',flight:'Flight',stay:'Hotel',transfer:'Transfer',rental:'Rental car',car:'Car',ferry:'Ferry',bus:'Bus'};
+const cardDate=d=>fmt(d,{day:'numeric',month:'short'});
+const cardTime=s=>String(s||'').replace(/^Check[- ]?in\s*(?:from\s+)?|^Check[- ]?out\s*(?:by\s+)?/i,'').trim();
+function cardDateRange(i){return cardDate(i.date)+(endDay(i)!==i.date?' – '+cardDate(endDay(i)):'')}
+function serviceNumber(i){
+ if(i.serviceNumber)return i.serviceNumber;
+ if(i.type==='flight')return i.title.match(/\b[A-Z0-9]{2}\s?\d{2,5}\b/i)?.[0]?.toUpperCase()||'';
+ if(['rail','bus','ferry'].includes(i.type))return i.title.match(/\b(?:YHT|ICE|IC|EC|RE|RB|RJX?|TGV|EN|NJ|AVE|R)\s?\d{1,6}\b/i)?.[0]?.toUpperCase()||'';
+ return '';
+}
+function travelDuration(i){
+ if(!travel(i)||!i.start||!i.end)return '';
+ const minutes=Math.round((Date.parse(i.end)-Date.parse(i.start))/60000);
+ if(!Number.isFinite(minutes)||minutes<=0)return '';
+ return [Math.floor(minutes/60)?Math.floor(minutes/60)+'h':'',minutes%60?minutes%60+'m':''].filter(Boolean).join(' ');
+}
+function visibleSource(i){
+ if(i.launch)return esc(String(i.source||'').replace(/\s*·\s*Shortcut$/i,''));
+ const source=String(i.source||'');
+ if(/Booking\.com/i.test(source))return 'Booking.com';
+ if(/CHECK24/i.test(source))return 'CHECK24';
+ if(/^(?:Family|Home) calendar\b|^Inferred from\b/i.test(source))return '';
+ return esc(source);
+}
+const isInferred=i=>i.inferred===true||/^Inferred\b/i.test(String(i.source||''));
+function bookingFacts(i){
+ const note=String(i.note||'').replace(/\.$/,'');
+ const parts=note.split(/\s*·\s*/).filter(Boolean);
+ const facts=[],other=[];
+ if(i.coach)facts.push({label:'Coach',value:String(i.coach)});
+ if(i.seats||i.seat)facts.push({label:'Seat'+(Array.isArray(i.seats)&&i.seats.length>1?'s':''),value:Array.isArray(i.seats)?i.seats.join(', '):String(i.seats||i.seat)});
+ for(const part of parts){
+  let m;
+  if((m=part.match(/^coach\s+(.+)$/i))&&!facts.some(f=>f.label==='Coach'))facts.push({label:'Coach',value:m[1]});
+  else if((m=part.match(/^(seats?)\s+(.+)$/i))&&!facts.some(f=>/^Seats?$/.test(f.label)))facts.push({label:m[1].toLowerCase()==='seats'?'Seats':'Seat',value:m[2]});
+  else if(/^(?:economy|business|first(?: class)?|second(?: class)?|loca|\d+h(?:\s+\d+m)?(?:\s+direct flight)?|one night(?:,.*)?|\d+ nights?(?:,.*)?|family area|departure time and transport not yet recorded|transport not recorded|time not recorded)$/i.test(part))continue;
+  else if(!/^coach\s|^seats?\s/i.test(part))other.push(part);
+ }
+ return {facts,other};
+}
+const observationTime=(value,base)=>value?String(value).slice(11,16)+(String(base||'').match(/\b[A-Z]{2,4}$/)?.[0]?' '+String(base).match(/\b[A-Z]{2,4}$/)[0]:''):'';
+function liveMarkup(i){
+ const d=observed(i);if(!d)return '';
+ const stale=!freshObservation(i),states={on_time:'On time',delayed:'Delayed',cancelled:'Cancelled',boarding:'Boarding',departed:'Departed',landed:'Arrived',diverted:'Diverted'};
+ const labels=[];
+ if(states[d.state])labels.push([states[d.state],d.state==='cancelled'?'cancelled':d.state==='delayed'||d.state==='diverted'?'attention':'']);
+ for(const [k,n] of [['gate','Gate'],['terminal','Terminal'],['platform','Platform']])if(d[k])labels.push([n+' '+d[k],'']);
+ const times=[];
+ for(const [actual,estimated,planned,base,kind] of [['actualDeparture','estimatedDeparture',i.start,i.depart,'dep.'],['actualArrival','estimatedArrival',i.end,i.arrive,'arr.']]){
+  const value=d[actual]||d[estimated];if(!value)continue;
+  const delta=Math.round((Date.parse(value)-Date.parse(planned))/60000);
+  if(d[actual]||delta!==0)times.push((d[actual]?'Actual ':'Est. ')+kind+' '+observationTime(value,base)+(delta>0?' (+'+delta+'m)':delta<0?' ('+delta+'m)':''));
+ }
+ if(!labels.length&&!times.length)return '';
+ if(stale)labels.unshift(['Stale','attention']);
+ const checked=new Date(d.checkedAt).toLocaleString('en-GB',{...(stale?{day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit'});
+ return '<div class="booking-live"><div class="booking-live-chips">'+labels.map(([txt,cls])=>'<span class="booking-chip '+cls+'">'+esc(txt)+'</span>').join('')+'</div>'+(times.length?'<span class="booking-live-times">'+times.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>':'')+'<span class="booking-checked">'+esc(d.source+' · checked '+checked)+'</span></div>';
+}
+function countdownFlaps(i,now=Date.now()){
+ if(!i||!travel(i)||!i.start||['cancelled','departed','landed','diverted'].includes(freshObservation(i)?.state))return null;
+ const ms=Date.parse(operationalStart(i))-now;
+ if(!Number.isFinite(ms)||ms<=0)return null;
+ const seconds=Math.ceil(ms/1000),parts=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+ const units=['day','hour','minute','second'],label=parts.map((n,j)=>n+' '+units[j]+(n===1?'':'s')).join(', ')+' till next event';
+ const digits=parts.map(n=>String(n).padStart(2,'0')).join('');
+ return {label,digits};
+}
+let departureTarget=null;
+function updateDepartureDigits(now=Date.now()){
+ const row=$('departure-flaps'),value=departureTarget?countdownFlaps(departureTarget,now):null;
+ if(!value)return false;
+ const old=row.dataset.digits||'';
+ if(old===value.digits)return true;
+ const cells=Array.from(row.querySelectorAll('.departure-flap'));
+ if(value.digits.length!==cells.length)return false;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ Array.from(value.digits).forEach((ch,index)=>{
+  const cell=cells[index],prev=old[index]||'0';
+  if(ch===prev&&old)return;
+  cell.textContent=ch;
+  if(prev!==ch&&!reduce){
+   const turn=document.createElement('span'),letter=document.createElement('span');turn.className='flap-turn';letter.textContent=prev;turn.append(letter);cell.append(turn);turn.addEventListener('animationend',()=>turn.remove(),{once:true});
+  }
+ });
+ row.dataset.digits=value.digits;row.setAttribute('aria-label',value.label);
+ return true;
+}
+function updateDepartureBoard(i,now,showRoute){
+ const board=$('departure-board'),row=$('departure-flaps'),route=$('departure-board-route');
+ departureTarget=!preview?i:null;
+ if(!updateDepartureDigits(now)){board.hidden=true;departureTarget=null;row.dataset.digits='';return false;}
+ board.hidden=false;
+ route.hidden=!showRoute;
+ route.textContent=showRoute?(i.from+' → '+i.to):'';
+ return true;
+}
+function tickDepartureBoard(){
+ if(document.hidden||!departureTarget)return;
+ if(!updateDepartureDigits())render();
+}
+function card(i,state='',extra='',density='',contextDate=''){
+ const staying=i.type==='stay',rental=i.type==='rental',journey=travel(i);
+ const heading=journey&&i.from&&i.to?i.from+' → '+i.to:i.title;
+ const source=visibleSource(i),service=serviceNumber(i),{facts,other}=bookingFacts(i);
+ const details=other.join(' · '),duration=travelDuration(i);
+ const left=staying||rental?cardTime(i.depart):i.depart,right=staying||rental?cardTime(i.arrive):i.arrive;
+ const checkin=staying?'Check-in':rental?'Pick-up':'',checkout=staying?'Check-out':rental?'Drop-off':'';
+ const timeCell=(value,name,side)=>'<div class="booking-time '+side+'">'+(value?(name?'<div class="booking-time-label">'+name+'</div>':'')+'<time>'+esc(value)+'</time>':'')+'</div>';
+ const strip=left||right?timeCell(left,checkin,'left')+(left&&right&&!checkin?(duration?'<span class="booking-duration">'+esc(duration)+'</span>':''):'')+timeCell(right,checkout,'right'):'';
+ const showDate=!contextDate||i.date!==contextDate||endDay(i)!==contextDate;
+ const info=(service||facts.length)?'<div class="booking-facts">'+(service?'<span class="booking-fact service-number">'+esc(service)+'</span>':'')+facts.map(f=>'<span class="booking-fact"><span>'+esc(f.label)+'</span> <b>'+esc(f.value)+'</b></span>').join('')+'</div>':'';
+ const launch=/^(?:https:\/\/|shortcuts:\/\/run-shortcut\?)/i.test(String(i.launch||''))?i.launch:null;
+ const content='<div class="booking-body"><div class="booking-chips"><span class="booking-chip mode-chip">'+esc(staying?'Stay':label[i.type]||i.type)+'</span>'+(showDate?'<span class="booking-chip date-chip">'+esc(cardDateRange(i))+'</span>':'')+(isInferred(i)?'<span class="booking-chip inferred-chip">Inferred</span>':'')+(extra?'<span class="booking-chip status-chip">'+esc(extra)+'</span>':'')+'</div><h3>'+esc(heading)+'</h3>'+info+liveMarkup(i)+(details?'<p class="booking-detail">'+esc(details)+'</p>':'')+(source?'<p class="source">'+source+'</p>':'')+'</div>'+(strip?'<div class="booking-times">'+strip+'</div>':'');
+ const cls='card booking-card '+state+' '+density;
+ if(!launch)return '<article class="'+cls+'">'+content+'</article>';
+ return '<a class="'+cls+' booking-link" href="'+esc(launch)+'"><div class="booking-content">'+content+'</div><span class="booking-link-rail" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a>';
+}
+const MAP_GEOMETRY={overview:{land:[],points:{}}};
+const mapLegs=data.mapLegs||data.items.filter(i=>travel(i)&&i.from&&i.to).map(i=>[i.id,i.from,i.location||i.to,i.type==='flight'?.8:0]);
+function drawMap(){if(!mapState)return;const {d,active,future,upcoming,city}=mapState,geo=(data.mapGeometry||MAP_GEOMETRY)[mapView]||{land:[],points:{}},pts=geo.points||{};const legs=mapLegs.filter(([id,a,b])=>pts[a]&&pts[b]&&upcoming.some(i=>i.id===id));const selected=legs.filter(([id])=>id===active?.id||upcoming.some(i=>i.id===id&&i.date===d));if(!selected.length&&future)selected.push(...legs.filter(([id])=>id===future.id));const selectedIDs=new Set(selected.map(x=>x[0]));const selectedCities=new Set(selected.flatMap(x=>[x[1],x[2]]));const visibleCities=new Set([city,...legs.flatMap(x=>[x[1],x[2]])]);let svg='<svg viewBox="0 0 800 530" role="img" aria-label="Geographic itinerary map"><defs><clipPath id="mapclip"><rect width="800" height="530" rx="12"/></clipPath></defs><g clip-path="url(#mapclip)"><rect width="800" height="530" fill="#dceaf0"/>';
+svg+=geo.land.map(p=>'<path d="'+p+'" fill="#f3f5eb" stroke="#c4cbbf" stroke-width="1" fill-rule="evenodd"/>').join('');
+const pathFor=([id,a,b,curve])=>{let [x,y]=pts[a],[u,v]=pts[b],dx=u-x,dy=v-y,len=Math.hypot(dx,dy);const bend=(curve||0)*len*.13;if(!len)return 'M'+x+','+y;return 'M'+x+','+y+' Q'+((x+u)/2-dy/len*bend)+','+((y+v)/2+dx/len*bend)+' '+u+','+v};
+const stateFor=id=>selectedIDs.has(id)?'selected':'future';
+for(const state of ['future','selected'])for(const leg of legs){if(stateFor(leg[0])!==state)continue;const color=state==='selected'?'#087c65':'#718281';const dash=items.find(i=>i.id===leg[0])?.type==='flight'?'10 7':state==='future'?'6 6':'';svg+='<path d="'+pathFor(leg)+'" fill="none" stroke="'+color+'" stroke-width="'+(state==='selected'?4.4:2.6)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+for(const [name,[x,y]] of Object.entries(pts)){if(!visibleCities.has(name)||x<13||x>787||y<13||y>517)continue;let activeCity=selectedCities.has(name);svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(activeCity?6.5:4.3)+'" fill="'+(activeCity?'#087c65':'#fff')+'" stroke="#087c65" stroke-width="2"/>';let dx=13,dy=-9,anchor='start';if(x>730){dx=-12;anchor='end'}svg+='<text x="'+(x+dx)+'" y="'+(y+dy)+'" text-anchor="'+anchor+'">'+esc(name)+'</text>'}
+$('travel-map').innerHTML=legs.length?svg+'</g></svg>':'<div class="empty">Route map unavailable for this trip.</div>';$('map-bar').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.map===mapView)))}
+const maps=data.mapGeometry||MAP_GEOMETRY;
+mapView=Object.hasOwn(maps,'overview')?'overview':Object.keys(maps)[0]||'overview';
+$('map-bar').replaceChildren(...Object.keys(maps).map(key=>{const b=document.createElement('button');b.dataset.map=key;b.textContent=maps[key].label||({overview:'Overview',turkey:'Türkiye',germany:'Germany'}[key])||key;b.setAttribute('aria-pressed',String(key===mapView));b.onclick=()=>{mapView=key;drawMap()};return b}));
+
+
+function render(){const real=new Date(),realDay=dateIn(real,zone),horizon=monthAhead(realDay),upcoming=items.filter(i=>remaining(i,real,realDay)&&(i.tripStart||i.date)<=horizon),lastDay=upcoming.map(endDay).sort().at(-1),availableDates=lastDay?range(realDay,lastDay):[];if(preview&&!availableDates.includes(preview))preview=null;const d=preview||realDay,t=preview?previewTime(d):real;const noTrips=!upcoming.length;$('no-travel').hidden=!noTrips;document.body.classList.toggle('no-trips',noTrips);const active=upcoming.find(i=>travel(i)&&at(i,t));const stay=upcoming.find(i=>i.type==='stay'&&at(i,t));const today=upcoming.filter(i=>covers(i,d));const future=upcoming.find(i=>travel(i)&&!['cancelled','departed','landed','diverted'].includes(freshObservation(i)?.state)&&(i.start?new Date(operationalStart(i))>t:i.date>=d));const last=items.filter(i=>travel(i)&&i.end&&new Date(operationalEnd(i))<=t).at(-1);let city=last?.location||upcoming.find(travel)?.from||stay?.location||upcoming[0]?.location||'Home';if(stay&&!active)city=stay.location;const focus=today;const visible=preview?today:focus.length?focus:(future?[future]:[]);const strip=routeStrip(upcoming,active,stay,city),oldStrip=document.getElementById('route-strip'),oldKey=oldStrip?.dataset?.routeKey,oldScroll=oldStrip?.scrollLeft||0;
+const place=active?active.from+' to '+active.to:city;const line=active?'Scheduled journey in progress':stay?'Scheduled stay':preview?'Planned location':'Planned location';const hasBoard=updateDepartureBoard(future,real.getTime(),!!future&&!visible.includes(future));const subtitle=future&&!visible.includes(future)&&!hasBoard?'Next journey: '+future.from+' to '+future.to:'';
+$('now').innerHTML='<div class="eyebrow">'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+esc(preview?'Date preview':line)+'</div><h2>'+esc(place)+'</h2>'+(subtitle?'<p>'+esc(subtitle)+'</p>':'')+'<div class="route-strip" id="route-strip" tabindex="0" role="region" aria-label="Remaining route" data-route-key="'+esc(strip.key)+'">'+strip.markup+'</div>';
+const stripElement=document.getElementById('route-strip');if(stripElement?.querySelector){if(oldKey===strip.key)stripElement.scrollLeft=oldScroll;else{const current=stripElement.querySelector('.on');if(current){const sr=stripElement.getBoundingClientRect(),cr=current.getBoundingClientRect();const gutter=parseFloat(getComputedStyle(stripElement).paddingInlineStart)||0;if(cr.right>sr.right-gutter+.5||cr.left<sr.left+gutter-.5)stripElement.scrollLeft+=cr.left-sr.left-(sr.width-cr.width)/2}}}
+$('date-range').textContent=availableDates.length?fmt(availableDates[0],{day:'numeric',month:'short'})+(lastDay===realDay?'':' — '+fmt(lastDay,{day:'numeric',month:'short'})):'Next month';$('picker').min=availableDates[0]||realDay;$('picker').max=lastDay||realDay;$('picker').disabled=!availableDates.length;$('picker').value=availableDates.includes(d)?d:'';$('live').setAttribute('aria-pressed',String(!preview));$('days').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(name=>'<div class="weekday">'+name+'</div>').join('')+(availableDates.length?'<div class="blank-day" aria-hidden="true"></div>'.repeat((new Date(availableDates[0]+'T12:00:00Z').getUTCDay()+6)%7):'')+availableDates.map(day=>{const a=upcoming.filter(i=>covers(i,day)),hasTrip=a.some(i=>travel(i)||i.type==='rental'),hasStay=a.some(i=>i.type==='stay');return '<button class="day '+(hasTrip?'travel':hasStay?'stay':'')+(day===realDay?' today':'')+'" data-date="'+day+'" aria-label="'+fmt(day,{day:'numeric',month:'long'})+(hasTrip?', trip':'')+(hasStay?', stay':'')+'" aria-pressed="'+(day===d)+'"><small>'+fmt(day,{month:'short'})+'</small><b>'+fmt(day,{day:'numeric'})+'</b><span class="day-kind" aria-hidden="true">'+(hasTrip?'TRIP':hasStay?'STAY':'')+'</span></button>'}).join('');$('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{preview=b.dataset.date;render()});
+$('action-heading').textContent=preview?'Selected day':focus.length?'At hand':'Next up';$('focus').innerHTML=visible.length?visible.map(i=>card(i,(i===active||i===stay||i===future)?'active':'',i===active?'In progress':i===stay?'Current stay':i===future?(hasBoard?'':'Next journey'):i.date===d?'Today':'')).join(''):'<div class="empty">No travel or hotel booking recorded for this date.</div>';
+$('calendar-detail').innerHTML='<h3>'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long'}))+'</h3><div class="focus">'+(today.length?today.map(i=>card(i,i===active||i===stay?'active':'',i===active?'In progress':i===stay?'Current stay':'','',d)).join(''):'<div class="empty">No upcoming bookings on this date.</div>')+'</div>';
+$('compact-agenda').innerHTML=compactAgenda(upcoming,upcoming.find(i=>travel(i)&&at(i,real)),upcoming.find(i=>i.type==='stay'&&at(i,real)),realDay);
+$('timeline').innerHTML=upcoming.length?upcoming.map(i=>card(i,(i===active||i===stay||covers(i,d)||(!focus.length&&i===future))?'active':'',i===active?'In progress':i===stay?'Current stay':'','compact')).join(''):'<div class="empty">No upcoming journeys or stays.</div>';mapState={d,active,future,upcoming,city};drawMap();$('foot').textContent='Booking sources checked '+new Date(data.checked).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:zone})+' · All times local.'}
+const tabs=$('mobile-tabs').querySelectorAll('button');
+function switchTab(tab){document.body.dataset.tab=tab;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));if(tab==='today'||tab==='agenda'){preview=null;}render();window.scrollTo(0,0);}
+tabs.forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('live').onclick=()=>{preview=null;render()};$('picker').onchange=e=>{if(e.target.value&&e.target.value>=$('picker').min&&e.target.value<=$('picker').max){preview=e.target.value;render()}};render();setInterval(render,30000);setInterval(tickDepartureBoard,250);
+let liveFetching=false;async function refreshLive(){if(document.hidden||liveFetching||!navigator.onLine)return;liveFetching=true;try{const r=await fetch('/live-status',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(3500)});if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('application/json')){const next=await r.json();if(next&&typeof next==='object'&&!Array.isArray(next)){liveById=next;render()}}}catch{}finally{liveFetching=false}}
+setInterval(refreshLive,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();refreshLive()}});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
+const notifyToggle=$('notify-toggle'), notifyPanel=$('notify-panel'), notifyControl=$('notify-control'), notifyStatus=$('notify-status');
+let pushReg=null,pushKey=null,pushSub=null,pushEnabled=false,pushBusy=false;
+const keyBytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+async function pushAPI(path,subscription){
+ const r=await fetch('/push/'+path,{method:subscription?'POST':'GET',credentials:'same-origin',cache:'no-store',...(subscription?{headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:subscription.toJSON()})}:{})});
+ let j;try{j=await r.json()}catch{throw Error('Sign in or reconnect to enable alerts.')}
+ if(!r.ok)throw Error(j.error||'Notifications unavailable');return j;
+}
+function notifyUI(){
+ notifyToggle.setAttribute('aria-label',pushEnabled?'Travel alerts on':'Travel alerts');
+ notifyToggle.setAttribute('aria-pressed',String(pushEnabled));
+ $('notify-enable').hidden=pushEnabled;
+ $('notify-disable').hidden=!pushEnabled;
+ $('notify-test').hidden=!pushEnabled;
+ $('notify-enable').disabled=pushBusy||!pushReg||!pushKey;
+ $('notify-test').disabled=pushBusy;$('notify-disable').disabled=pushBusy;
+}
+function notifyMessage(s){notifyStatus.textContent=s}
+notifyToggle.onclick=()=>{notifyPanel.hidden=!notifyPanel.hidden;notifyToggle.setAttribute('aria-expanded',String(!notifyPanel.hidden))};
+document.addEventListener('click',e=>{if(!notifyControl.contains(e.target)){notifyPanel.hidden=true;notifyToggle.setAttribute('aria-expanded','false')}});
+async function initNotifications(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){notifyMessage('Add Travel Desk to your Home Screen to enable alerts.');notifyUI();return}
+ try{
+  const config=await pushAPI('config');pushKey=keyBytes(config.publicKey);
+  pushReg=await navigator.serviceWorker.ready;
+  pushSub=await pushReg.pushManager.getSubscription();
+  if(pushSub&&Notification.permission==='granted'){const state=await pushAPI('status',pushSub);pushEnabled=state.enabled}
+  else if(pushSub&&Notification.permission==='denied'){try{await pushAPI('disable',pushSub);await pushSub.unsubscribe()}catch{}pushSub=null}
+  if(Notification.permission==='denied')notifyMessage('Allow notifications in iOS Settings.');
+  else notifyMessage(pushEnabled?'Alerts enabled on this device.':'Upcoming journeys and check-in reminders.');
+ }catch(e){notifyMessage(e.message)}
+ notifyUI();
+}
+$('notify-enable').onclick=async()=>{
+ if(pushBusy||!pushReg||!pushKey)return;
+ pushBusy=true;notifyUI();
+ try{
+  // Call immediately from the tap (Safari requires a trusted gesture).
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted')throw Error('Notification permission not granted.');
+  pushSub=await pushReg.pushManager.getSubscription();
+  if(!pushSub)pushSub=await pushReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey});
+  await pushAPI('subscribe',pushSub);pushEnabled=true;notifyMessage('Alerts enabled on this device.');
+ }catch(e){notifyMessage(e.message)}finally{pushBusy=false;notifyUI()}
+};
+$('notify-disable').onclick=async()=>{
+ if(pushBusy||!pushSub)return;pushBusy=true;notifyUI();
+ try{await pushAPI('disable',pushSub);await pushSub.unsubscribe();pushSub=null;pushEnabled=false;notifyMessage('Alerts disabled.')}
+ catch(e){notifyMessage(e.message)}finally{pushBusy=false;notifyUI()}
+};
+$('notify-test').onclick=async()=>{
+ if(pushBusy||!pushSub)return;pushBusy=true;notifyUI();
+ try{await pushAPI('test',pushSub);notifyMessage('Test sent.')}
+ catch(e){notifyMessage(e.message)}finally{pushBusy=false;notifyUI()}
+};
+notifyUI();initNotifications();
+
+// Keep all sharing local. Select a scope, preview the image, then invoke the native share sheet.
+function shareUpcoming(){
+ const t=new Date(),today=dateIn(t,zone);
+ return items.filter(i=>remaining(i,t,today)&&(i.tripStart||i.date)<=monthAhead(today));
+}
+function shareRangeSelection(entries,scope){
+ const today=dateIn(new Date(),zone),start=entries.map(i=>i.date<today?today:i.date).sort()[0]||today;
+ const end=entries.map(endDay).sort().at(-1)||start;
+ return {scope,start,end,entries};
+}
+function getShareScope(scope){
+ const today=dateIn(new Date(),zone),upcoming=shareEvents;
+ let day=preview||today;
+ if(!preview&&document.body.dataset.tab==='today'&&!upcoming.some(i=>covers(i,today))){
+  const next=upcoming.find(i=>travel(i));if(next)day=next.date;
+ }
+ if(scope==='remaining')return shareRangeSelection(upcoming,scope);
+ if(scope==='range'){
+  const from=Math.max(0,Number($('share-range-start').value)||0);
+  const to=Math.max(from,Number($('share-range-end').value)||0);
+  return shareRangeSelection(upcoming.slice(from,to+1),scope);
+ }
+ return {scope,start:day,end:day,entries:upcoming.filter(i=>covers(i,day))};
+}
+function fillRangeControls(selected){
+ const upcoming=shareEvents,first=upcoming.findIndex(i=>selected.entries.some(e=>e.id===i.id)),last=upcoming.findLastIndex(i=>selected.entries.some(e=>e.id===i.id));
+ const opts=upcoming.map((i,n)=>{
+  const route=i.type==='stay'?i.title:(i.from&&i.to?i.from+' → '+i.to:i.title);
+  return '<option value="'+n+'">'+esc(fmt(i.date,{day:'numeric',month:'short'})+' · '+route)+'</option>';
+ }).join('');
+ $('share-range-start').innerHTML=opts;$('share-range-end').innerHTML=opts;
+ $('share-range-start').value=String(Math.max(0,first));$('share-range-end').value=String(last>=0?last:Math.max(0,upcoming.length-1));
+ $('share-range-scope').disabled=!upcoming.length;constrainRange();
+}
+function constrainRange(){
+ const first=$('share-range-start'),last=$('share-range-end'),a=Number(first.value)||0;
+ for(const opt of last.options)opt.disabled=Number(opt.value)<a;
+ if(Number(last.value)<a)last.value=String(a);
+}
+// Center a row of bare transport glyphs behind the text. Closed vehicle
+// silhouettes use the header's own fill, so foreground icons mask rear strokes.
+const SHARE_GREEN='#133c39',SHARE_MINT='rgba(168,216,199,.38)';
+function outlineVehicle(ctx,mode){
+ const g=vehicleGlyphs[mode==='rental'?'car':mode]||vehicleGlyphs.transfer;
+ if(g.outline){const p=new Path2D(g.outline);ctx.fill(p);ctx.stroke(p)}
+ if(g.detail)ctx.stroke(new Path2D(g.detail));
+}
+function transportModes(entries){
+ // The generic transfer has no known transport mode: the route's dotted
+ // segments convey travel without guessing a vehicle.
+ return entries.filter(i=>['flight','rail','bus','car','rental','ferry'].includes(i.type)).map(i=>i.type==='rental'?'car':i.type);
+}
+function modeRows(entries){
+ const modes=transportModes(entries),rows=[];for(let i=0;i<modes.length;i+=7)rows.push(modes.slice(i,i+7));return rows;
+}
+function outlineRow(ctx,x,y,w,h,rows,hasJourney){
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+ ctx.fillStyle=SHARE_GREEN;ctx.strokeStyle=SHARE_MINT;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=3.2;
+ const cy=y+h/2;
+ if(!hasJourney){
+  const size=Math.min(120,h-8);
+  ctx.save();ctx.translate(x+(w-size)/2,y+(h-size)/2);ctx.scale(size/24,size/24);ctx.lineWidth=.95;outlineVehicle(ctx,'stay');ctx.restore();ctx.restore();return;
+ }
+ const maxCount=Math.max(1,...rows.map(r=>r.length)),size=Math.min(116,(w-170)/(1+.62*(maxCount-1)),(h-8)/Math.max(1,rows.length));
+ const step=size*.62,glyphH=size;
+ const ringR=10,ringL=x+14,ringRight=x+w-14;
+ const ring=(cx)=>{ctx.beginPath();ctx.arc(cx,cy,ringR,0,Math.PI*2);ctx.stroke()};
+ ring(ringL);ring(ringRight);
+ const width=rows.length?size+step*(maxCount-1):0,left=x+(w-width)/2,right=left+width;
+ // Dotted segments lead toward the central cluster and out of it.
+ function dots(a,b){for(let i=a;i<=b;i+=17){ctx.beginPath();ctx.arc(i,cy,2.6,0,Math.PI*2);ctx.fillStyle=SHARE_MINT;ctx.fill()}}
+ if(rows.length){dots(ringL+ringR+14,left-12);dots(right+12,ringRight-ringR-14)}
+ else dots(ringL+ringR+14,ringRight-ringR-14);
+ ctx.fillStyle=SHARE_GREEN;
+ rows.forEach((modes,row)=>{
+  const width=size+step*(modes.length-1),left=x+(w-width)/2,top=y+(h-rows.length*glyphH)/2+row*glyphH;
+  for(let i=modes.length-1;i>=0;i--){
+   ctx.save();ctx.translate(left+i*step,top);ctx.scale(size/24,size/24);
+   // First paint the entire foreground icon plus a solid, header-colored
+   // knockout stroke. Every back icon is already painted, so this erases
+   // rear lines at the overlap without introducing a surrounding badge.
+   ctx.strokeStyle=SHARE_GREEN;ctx.lineWidth=3.1;outlineVehicle(ctx,modes[i]);
+   ctx.strokeStyle=SHARE_MINT;ctx.lineWidth=.95;outlineVehicle(ctx,modes[i]);ctx.restore();
+  }
+ });
+ ctx.restore();
+}
+function shareDateRange(start,end){
+ if(start===end)return fmt(start,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const f=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const a=new Date(start+'T12:00:00Z'),b=new Date(end+'T12:00:00Z');
+ return f.formatRange?f.formatRange(a,b):f.format(a)+' – '+f.format(b);
+}
+function shareImage(selection){
+ const {scope,start,end,entries}=selection,day=start;
+ const c=document.createElement('canvas'),w=1080,margin=52,cardW=w-margin*2,ctx=c.getContext('2d'),family='system-ui, -apple-system, sans-serif';
+ const headFont='700 43px '+family,detailFont='400 30px '+family;
+ const monoFamily='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',monoFont='500 34px '+monoFamily;
+ const chipFont='650 24px '+family,dateChipFont='600 24px '+monoFamily,smallFont='500 23px '+family,dateSmallFont='500 23px '+monoFamily;
+ const wrap=(str,font,width)=>{ctx.font=font;let result=[],line='';for(const word of String(str||'').split(/\s+/)){if(line&&ctx.measureText(line+' '+word).width>width){result.push(line);line=word}else line+=(line?' ':'')+word}if(line)result.push(line);return result};
+ const kind=i=>i.type==='stay'?'STAY':i.type==='rail'?'TRAIN':i.type.toUpperCase();
+ const shortDate=d=>fmt(d,{day:'numeric',month:'short'});
+ const timeOnly=s=>String(s||'').replace(/^Check[- ]?in\s*(?:from\s+)?|^Check[- ]?out\s*(?:by\s+)?/i,'').trim();
+ const row=i=>{
+  const heading=i.type==='stay'?i.title:(i.from&&i.to?i.from+' → '+i.to:i.title);
+  const stay=i.type==='stay',head=wrap(heading,headFont,cardW-72);
+  const dateChip=start===end&&i.date===start&&endDay(i)===end?'':cardDateRange(i);
+  let left=stay?timeOnly(i.depart):i.depart,right=stay?timeOnly(i.arrive):i.arrive;
+  const bandH=left||right?(stay?108:70):0,service=serviceNumber(i);
+  return {head,kind:kind(i),dateChip:dateChip.toUpperCase(),service,inferred:isInferred(i),stay,left,right,leftLabel:stay&&left?'Check-in':'',rightLabel:stay&&right?'Check-out':'',bandH,height:(bandH?90:106)+head.length*50+bandH};
+ };
+ const rows=entries.map(row),modeBands=modeRows(entries),headerH=176,headerTop=38,headerBottom=headerTop+headerH;
+ const rowGap=22,fullHeight=rows.reduce((sum,r)=>sum+r.height,0)+Math.max(0,rows.length-1)*rowGap;
+ const summarize=shareDetail==='overview'&&entries.length>0&&(entries.length>1||(entries[0].type!=='stay'&&!isInferred(entries[0])));
+ let summaryRows=[],summaryHeight=0;
+ if(summarize){
+   const journeys=entries.filter(i=>i.type!=='stay');
+   const edgeEvents=scope==='day'&&journeys.length?journeys:entries;
+   const first=edgeEvents[0],last=edgeEvents.at(-1);
+   const endpoints=[
+     {label:'ORIGIN',name:first.from||first.location||first.title,date:first.date!==start?shortDate(first.date):'',time:timeOnly(first.depart)},
+     {label:'DESTINATION',name:last.to||last.location||last.title,date:endDay(last)!==end?shortDate(endDay(last)):'',time:timeOnly(last.arrive)}
+   ];
+   const columnWidth=(cardW-140)/2;
+   summaryRows=endpoints.map(p=>({...p,head:wrap(p.name,headFont,columnWidth)}));
+   summaryHeight=(summaryRows.some(p=>p.time||p.date)?(summaryRows.some(p=>p.date)?164:136):84)+Math.max(...summaryRows.map(p=>p.head.length*50))+(entries.length===1&&serviceNumber(entries[0])?54:0);
+ }
+ const bodyH=summarize?summaryHeight:rows.length?fullHeight:140;
+ const imageH=headerBottom+bodyH+margin;
+ // The full export keeps every selected event. Scale very long images
+ // down proportionally to stay within practical mobile canvas limits.
+ const imageScale=Math.min(1,8192/imageH,Math.sqrt(12000000/(w*imageH)));
+ c.width=Math.floor(w*imageScale);c.height=Math.ceil(imageH*imageScale);ctx.scale(imageScale,imageScale);
+ const paint=(x,y,width,height,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,width,height,r);ctx.fill()};
+ const text=(s,x,y,font,color,align='center')=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='top';ctx.fillText(s,x,y)};
+ const chips=(labels,y)=>{
+   const fonts=labels.map((s,i)=>i===0||s==='INFERRED'?chipFont:dateChipFont),widths=labels.map((s,i)=>{ctx.font=fonts[i];return ctx.measureText(s).width+36}),gap=12;
+   let x=(w-widths.reduce((a,b)=>a+b,0)-gap*(labels.length-1))/2;
+   labels.forEach((s,i)=>{paint(x,y,widths[i],42,21,s==='INFERRED'?'#f4ead7':i===0?'#e1eee9':'#eef1f0');text(s,x+widths[i]/2,y+7,fonts[i],s==='INFERRED'?'#805e2b':i===0?'#236655':'#4a625e');x+=widths[i]+gap});
+ };
+
+ ctx.fillStyle='#f3f6f5';ctx.fillRect(0,0,w,imageH);
+ // One contiguous card: only the outside corners are rounded.
+ paint(margin,headerTop,cardW,headerH,[24,24,0,0],SHARE_GREEN);
+ outlineRow(ctx,margin+36,43,cardW-72,headerH-10,modeBands,entries.some(i=>i.type!=='stay'));
+ const heading=shareDateRange(start,end);
+ let size=48;ctx.font='700 '+size+'px '+monoFamily;
+ while(ctx.measureText(heading).width>cardW-72&&size>28){size--;ctx.font='700 '+size+'px '+monoFamily}
+ text(heading,w/2,headerTop+(headerH-size)/2,'700 '+size+'px '+monoFamily,'#ffffff');
+ if(summarize||!rows.length)paint(margin,headerBottom,cardW,bodyH,[0,0,24,24],'#ffffff');
+ if(summarize){
+   const colCenter=[margin+cardW*.25,margin+cardW*.75];
+   summaryRows.forEach((r,i)=>{
+    const xx=colCenter[i],y=headerBottom+28+(entries.length===1&&serviceNumber(entries[0])?54:0);
+    text(r.label,xx,y,'600 24px '+family,'#33786a');
+    let yy=y+38;r.head.forEach(line=>{text(line,xx,yy,headFont,'#133c39');yy+=50});
+   });
+   const [a,b]=summaryRows,hasDate=!!(a.date||b.date),oneService=entries.length===1?serviceNumber(entries[0]):'';
+   if(oneService)chips([kind(entries[0]),oneService],headerBottom+14);
+   if(a.time||b.time||a.date||b.date){
+     const top=headerBottom+summaryHeight-(hasDate?84:54);
+     summaryRows.forEach((r,i)=>{
+       if(r.date)text(r.date,colCenter[i],top,dateSmallFont,'#59716b');
+       if(r.time)text(r.time,colCenter[i],top+(hasDate?30:0),monoFont,'#234744');
+     })
+   }
+   const arrowY=headerBottom+95+(oneService?54:0);ctx.beginPath();ctx.moveTo(w/2-25,arrowY);ctx.lineTo(w/2+25,arrowY);ctx.lineTo(w/2+13,arrowY-12);ctx.moveTo(w/2+25,arrowY);ctx.lineTo(w/2+13,arrowY+12);ctx.strokeStyle='#78a397';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+ }else if(!rows.length){
+   text('No upcoming bookings',w/2,headerBottom+42,headFont,'#133c39');
+ }else{
+   let y=headerBottom;
+   rows.forEach((r,idx)=>{
+    paint(margin,y,cardW,r.height,idx===0?[0,0,24,24]:24,'#ffffff');
+    chips([r.kind,r.service,r.dateChip,r.inferred?'INFERRED':''].filter(Boolean),y+20);
+    let yy=y+76;r.head.forEach(line=>{text(line,w/2,yy,headFont,'#133c39');yy+=50});
+    // Times belong to the same white card as its route; use proximity
+    // and a real inter-card gap instead of an edge-to-edge grey band.
+    if(r.bandH){
+      const both=!!(r.left&&r.right),cx=w/2,offset=both?170:0,lx=cx-offset,rx=cx+offset;
+      if(r.stay){
+        if(r.left){text(r.leftLabel,lx,yy+12,smallFont,'#59716b');text(r.left,lx,yy+44,monoFont,'#234744')}
+        if(r.right){text(r.rightLabel,rx,yy+12,smallFont,'#59716b');text(r.right,rx,yy+44,monoFont,'#234744')}
+      }else{
+        if(r.left)text(r.left,lx,yy+16,monoFont,'#234744');
+        if(r.right)text(r.right,rx,yy+16,monoFont,'#234744');
+        
+      }
+    }
+    y+=r.height+rowGap;
+   });
+ }
+ return c;
+}
+
+let shareFile=null,shareURL=null,shareScope='day',shareEvents=[],shareDetail='full',shareDetailTouched=false;
+function renderSharePreview(){
+ const selection=getShareScope(shareScope),canvas=shareImage(selection),dataURL=canvas.toDataURL('image/png');
+ const binary=Uint8Array.from(atob(dataURL.split(',')[1]),ch=>ch.charCodeAt(0));
+ const filename='travel-desk-'+selection.start+(selection.start===selection.end?'':'-to-'+selection.end)+'.png';
+ shareFile=new File([binary],filename,{type:'image/png'});
+ if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareFile);
+ $('share-image').src=shareURL;$('share-download').href=shareURL;$('share-download').download=filename;
+ const native=!!navigator.canShare?.({files:[shareFile]});$('share-send').hidden=!native;$('share-download').hidden=native;
+ $('share-day-scope').setAttribute('aria-pressed',String(shareScope==='day'));
+ $('share-remaining-scope').setAttribute('aria-pressed',String(shareScope==='remaining'));
+ $('share-range-scope').setAttribute('aria-pressed',String(shareScope==='range'));
+ $('share-range-controls').hidden=shareScope!=='range';
+ $('share-overview').setAttribute('aria-pressed',String(shareDetail==='overview'));
+ $('share-full').setAttribute('aria-pressed',String(shareDetail==='full'));
+ $('share-image-scroll').scrollTop=0;
+}
+function setShareScope(scope){
+ shareScope=scope;
+ if(!shareDetailTouched)shareDetail=scope==='remaining'?'overview':'full';
+ renderSharePreview();
+}
+$('share-day').onclick=()=>{shareScope='day';shareDetail='full';shareDetailTouched=false;shareEvents=shareUpcoming();fillRangeControls(getShareScope('day'));renderSharePreview();$('share-preview').showModal()};
+$('share-day-scope').onclick=()=>setShareScope('day');
+$('share-remaining-scope').onclick=()=>setShareScope('remaining');
+$('share-range-scope').onclick=()=>{fillRangeControls(getShareScope(shareScope));setShareScope('range')};
+$('share-overview').onclick=()=>{shareDetail='overview';shareDetailTouched=true;renderSharePreview()};
+$('share-full').onclick=()=>{shareDetail='full';shareDetailTouched=true;renderSharePreview()};
+$('share-range-start').onchange=()=>{constrainRange();renderSharePreview()};
+$('share-range-end').onchange=()=>{constrainRange();renderSharePreview()};
+$('share-send').onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile]})}catch(e){if(e.name!=='AbortError'){$('share-download').hidden=false}}};
+$('share-close').onclick=()=>$('share-preview').close();
+$('share-preview').addEventListener('close',()=>{if(shareURL)URL.revokeObjectURL(shareURL);shareURL=null;shareFile=null;shareEvents=[]});
+</script></body></html>
