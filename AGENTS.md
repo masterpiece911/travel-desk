@@ -13,7 +13,7 @@ Travel Desk is a private shared itinerary for the owner and specifically approve
 
 1. Read RECIPE, README and OPERATIONS; run `npm run check`, then `npm run dev` for the fictional scenario.
 2. Check the entry point the owner uses: narrow phone, landscape and desktop. Next up, Agenda, Monday-start Calendar, Map; date previews should not show a real-time countdown. Check day/range/all share and overview/full modes; no private details in exported images.
-3. Prefer data changes to UI/code changes for itinerary updates. Keep travel sources accurate. If a requested feature needs another provider, verify the provider actually supports it first.
+3. Prefer data changes to UI/code changes for itinerary updates. Use itinerary.schema.json as the authoritative contract and validate input before building. Keep travel sources accurate. If a requested feature needs another provider, verify the provider actually supports it first.
 4. Validate all source changes and inspect the diff for data leakage. Default builds/tests must use fictional data only. Do not commit dist, .openai, local fixtures, secrets, generated attachments, or private logs.
 5. Push source commits to the code repo. Production publication is separate: choose an approved private artifact/view or an authenticated host with storage, and preserve its real data and resources. Use the artifact export as a preview or adapt the UI to your platform. Verify deployment and audience; do not claim completion on an unverified push.
 

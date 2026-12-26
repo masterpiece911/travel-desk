@@ -42,3 +42,16 @@ test('standalone artifact contains only fictional data and disables network/push
  assert.ok(!html.includes('__TRAVEL_DESK_DATA__'));
  const js=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];await import('node:fs/promises').then(f=>f.writeFile('dist/artifact-check.mjs',js));execFileSync(process.execPath,['--check','dist/artifact-check.mjs']);
 });
+test('itinerary schema accepts fictional input and rejects malformed data',async()=>{
+ const {demo}=await import('./demo.mjs');const {validateItinerary}=await import('./validate.mjs');
+ const data=demo();assert.equal(validateItinerary(data),data);
+ const alter=(patch)=>({...data,items:[{...data.items[0],...patch},...data.items.slice(1)]});
+ assert.throws(()=>validateItinerary(alter({type:'spaceship'})),/unrecognized/);
+ assert.throws(()=>validateItinerary(alter({date:'2030-02-30'})),/invalid calendar day/);
+ assert.throws(()=>validateItinerary(alter({start:'2030-01-01T12:00:00'})),/permitted types/);
+ assert.throws(()=>validateItinerary(alter({launch:'javascript:alert(1)'})),/invalid string format/);
+ assert.throws(()=>validateItinerary(alter({bookingReference:'do-not-store'})),/unexpected field/);
+ assert.throws(()=>validateItinerary(alter({id:data.items[1].id})),/duplicate id/);
+ assert.throws(()=>validateItinerary(alter({end:'2000-01-01T12:00:00Z'})),/end precedes start/);
+ assert.throws(()=>validateItinerary({...data,mapLegs:[['unknown','a','b',0]]}),/unknown event id/);
+});

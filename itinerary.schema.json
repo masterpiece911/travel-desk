@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:travel-desk:itinerary:1",
+  "title": "Travel Desk private itinerary input",
+  "description": "Version 1. Private booking data; never commit a real instance of this schema to the public repository.",
+  "type": "object",
+  "required": ["checked", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "checked": {"$ref": "#/$defs/timestamp"},
+    "demo": {"type": "boolean", "description": "True for fictional data only."},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "mapGeometry": {"type": "object", "additionalProperties": {"$ref": "#/$defs/map"}},
+    "mapLegs": {"type": "array", "items": {"$ref": "#/$defs/leg"}}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1},
+    "day": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"},
+    "optionalTimestamp": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+    "optionalText": {"type": ["string", "null"]},
+    "seat": {"type": ["string", "number"]},
+    "event": {
+      "type": "object",
+      "required": ["id", "type", "date", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty", "description": "Unique stable ID, not a booking reference."},
+        "type": {"enum": ["rail", "flight", "car", "ferry", "bus", "transfer", "stay", "rental"]},
+        "date": {"$ref": "#/$defs/day", "description": "Local event day."},
+        "tripStart": {"$ref": "#/$defs/day", "description": "Shared trip start for rolling-month inclusion."},
+        "title": {"$ref": "#/$defs/nonempty"},
+        "shortTitle": {"type": "string"},
+        "from": {"$ref": "#/$defs/optionalText"},
+        "to": {"$ref": "#/$defs/optionalText"},
+        "location": {"$ref": "#/$defs/optionalText"},
+        "start": {"$ref": "#/$defs/optionalTimestamp"},
+        "end": {"$ref": "#/$defs/optionalTimestamp"},
+        "checkinOpens": {"$ref": "#/$defs/optionalTimestamp"},
+        "depart": {"$ref": "#/$defs/optionalText", "description": "Display time including local zone for transport."},
+        "arrive": {"$ref": "#/$defs/optionalText"},
+        "serviceNumber": {"type": "string"},
+        "source": {"type": "string"},
+        "launch": {"type": ["string", "null"], "pattern": "^(https://|shortcuts://)", "description": "Verified HTTPS or Shortcuts URL. Extend the allowlist explicitly for other tested schemes."},
+        "note": {"$ref": "#/$defs/optionalText"},
+        "coach": {"type": ["string", "number", "null"]},
+        "seat": {"type": ["string", "number", "null"]},
+        "seats": {"anyOf": [{"type": "array", "items": {"$ref": "#/$defs/seat"}}, {"type": ["string", "null"]}]},
+        "inferred": {"type": "boolean", "description": "True for an unconfirmed leg; leave unverified times unset."}
+      }
+    },
+    "point": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [{"type": "number"}, {"type": "number"}]
+    },
+    "map": {
+      "type": "object",
+      "required": ["land", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string"},
+        "land": {"type": "array", "items": {"type": "string", "pattern": "^[MmZzLlHhVvCcSsQqTtAaEe0-9+.,\\s-]+$"}, "description": "Trusted geographic SVG paths, viewBox 800×530, not HTML."},
+        "points": {"type": "object", "additionalProperties": {"$ref": "#/$defs/point"}}
+      }
+    },
+    "leg": {
+      "description": "Tuple: [event ID, origin city, destination city, curve factor].",
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "prefixItems": [
+        {"$ref": "#/$defs/nonempty"}, {"$ref": "#/$defs/nonempty"},
+        {"$ref": "#/$defs/nonempty"}, {"type": "number"}
+      ]
+    }
+  }
+}

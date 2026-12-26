@@ -36,6 +36,7 @@ The fictional itinerary is regenerated relative to today's date, so the example 
 - `push.mjs` — Web Push subscriptions, encryption, VAPID, reminder dispatch and dedupe.
 - `assets.json` — app manifest and icons.
 - `demo.mjs`, `demo-map.json` — fictional example input and public geography.
+- `itinerary.schema.json`, `validate.mjs` — machine-readable input contract and validation.
 - `build.mjs` — bundles into `dist/server/index.mjs`, with demo by default.
 - `dev.mjs`, `test.mjs` — local-only example server and checks.
 
