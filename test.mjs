@@ -35,12 +35,37 @@ test('countdown calculates all four units and does not tick cancelled or departe
  const end=Date.now()+7*86400000+17*3600000+5*60000+9000,i={start:new Date(end).toISOString()};
  assert.equal(calc(i,end-1000).digits,'00000001');assert.equal(calc(i,end-86400000).digits,'01000000');assert.equal(calc(i,end),null);assert.equal(calc({...i,live:{state:'cancelled'}},end-1000),null);
 });
-test('standalone artifact contains only fictional data and disables network/push paths',async()=>{
+test('portable artifact uses exactly the canonical UI and future fictional dates at launch',async()=>{
  execFileSync(process.execPath,['artifact.mjs']);
- const html=await readFile('dist/demo.html','utf8');
- assert.ok(html.includes('"artifact":true'));assert.ok(html.includes('"demo":true'));assert.ok(html.includes('if(data.artifact||document.hidden'));assert.ok(html.includes('if(!data.artifact&&"serviceWorker"'));
+ const html=await readFile('dist/demo.html','utf8'),published=await readFile('portable-demo.html','utf8');
+ assert.equal(html,published,'regenerate portable-demo.html: node artifact.mjs --portable-demo');
+ const raw=await readFile('index.html','utf8');
+ const payload=html.match(/const data=\/\* TRAVEL_DESK_DATA_BEGIN \*\/([\s\S]*?)\/\* TRAVEL_DESK_DATA_END \*\/;/)[1];
+ const normalize=h=>h.replace(/\/\* TRAVEL_DESK_DATA_BEGIN \*\/[\s\S]*?\/\* TRAVEL_DESK_DATA_END \*\//,'__TRAVEL_DESK_DATA__').replace(/<link rel="icon" type="image\/png" href="data:[^"]+">/,'<link rel="icon" type="image/png" href="/icon-192.png">').replace(/<link rel="apple-touch-icon" sizes="180x180" href="data:[^"]+">/,'<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">');
+ assert.equal(normalize(html),raw.replace('<link rel="manifest" href="/manifest.webmanifest">',''),'artifact must not diverge from canonical renderer');
+ const evalWithClock=(iso)=>{const t=new globalThis.Date(iso);class Clock extends globalThis.Date{constructor(...a){super(...(a.length?a:[+t]));}};return new Function('Date','return '+payload)(Clock)};
+ for(const iso of ['2027-01-01T00:00:00Z','2027-07-01T00:00:00Z']){
+  const data=evalWithClock(iso);assert.equal(data.artifact,true);assert.equal(data.demo,true);
+  assert.equal(data.items.length,7);assert.ok(Date.parse(data.items[0].start)>Date.parse(iso));
+  assert.equal(data.items[0].date,iso.slice(0,8)+'05');
+  assert.equal(data.items[0].depart.endsWith(iso.includes('-07-')?'CEST':'CET'),true);
+ }
+ assert.ok(html.includes('if(data.artifact||document.hidden'));assert.ok(html.includes('if(!data.artifact&&"serviceWorker"'));
  assert.ok(!html.includes('__TRAVEL_DESK_DATA__'));
  const js=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];await import('node:fs/promises').then(f=>f.writeFile('dist/artifact-check.mjs',js));execFileSync(process.execPath,['--check','dist/artifact-check.mjs']);
+});
+test('private export changes only data payload and remains outside committed files',async()=>{
+ const {demo}=await import('./demo.mjs');const fs=await import('node:fs/promises');
+ // Synthetic, never use actual customer data.
+ const fixture=demo(new Date('2027-01-01T00:00:00Z'));delete fixture.demo;
+ await fs.writeFile('dist/fixture.json',JSON.stringify(fixture));
+ execFileSync(process.execPath,['artifact.mjs','--data','dist/fixture.json']);
+ const html=await readFile('dist/private.html','utf8');
+ const strip=h=>h.replace(/\/\* TRAVEL_DESK_DATA_BEGIN \*\/[\s\S]*?\/\* TRAVEL_DESK_DATA_END \*\//,'DATA');
+ assert.equal(strip(html),strip(await readFile('portable-demo.html','utf8')));
+ const data=JSON.parse(html.match(/\/\* TRAVEL_DESK_DATA_BEGIN \*\/([\s\S]*?)\/\* TRAVEL_DESK_DATA_END \*\//)[1]);
+ assert.deepEqual(data,{...fixture,artifact:true});
+ assert.match(await readFile('.gitignore','utf8'),/^dist\/$/m);
 });
 test('itinerary schema accepts fictional input and rejects malformed data',async()=>{
  const {demo}=await import('./demo.mjs');const {validateItinerary}=await import('./validate.mjs');
